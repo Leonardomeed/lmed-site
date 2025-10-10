@@ -17,6 +17,21 @@ const WHATSAPP_LINK =
 const EMAIL_LINK =
   "mailto:lmsantosqi@gmail.com?subject=Or%C3%A7amento%20-%20LMED%20Solu%C3%A7%C3%B5es%20Digitais";
 const PROPOSTA_URL = "/Proposta_LMED_dark.pdf";
+// coloque isso no topo do arquivo App.jsx (fora do return)
+const WA_NUMBER = "5551999999999"; // troque para o seu número com DDI e DDD
+
+const handleFormSubmit = (e) => {
+  // NÃO vamos dar preventDefault — deixamos o FormSubmit enviar normalmente
+  const nome = e.target.elements['nome']?.value?.trim();
+  const texto = `Olá${nome ? `, sou ${nome}` : ""}! Acabei de enviar uma mensagem pelo site LMED.`;
+
+  const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(texto)}`;
+
+  // pequeno atraso para evitar bloqueio de popup e permitir o POST para o FormSubmit
+  setTimeout(() => {
+    window.open(url, "_blank");
+  }, 700);
+};
 
 export default function App() {
   const [open, setOpen] = useState(false);
@@ -391,6 +406,32 @@ main, header, footer, section, div {
           </div>
         </div>
       </section>
+
+<section className="section" id="contato">
+  <div className="container" style={{ textAlign: "center" }}>
+    <h2>Fale com a LMED</h2>
+    <p>Preencha o formulário abaixo e receba retorno automático via WhatsApp ou e-mail 📩</p>
+
+    <form 
+      onSubmit={handleFormSubmit}
+      action="https://formsubmit.co/lmsantosqi@gmail.com" 
+      method="POST" 
+      style={{ display: "grid", gap: "12px", maxWidth: "500px", margin: "2rem auto" }}
+    >
+      <input type="text" name="nome" placeholder="Seu nome" required style={{ padding: "12px" }} />
+      <input type="email" name="email" placeholder="Seu e-mail" required style={{ padding: "12px" }} />
+      <textarea name="mensagem" placeholder="Sua mensagem" rows="5" required style={{ padding: "12px" }}></textarea>
+      
+      <input type="hidden" name="_subject" value="Novo contato pelo site LMED" />
+      <input type="hidden" name="_next" value="https://lmed-site.vercel.app/obrigado.html" />
+      <input type="hidden" name="_autoresponse" value="Olá! 👋 Recebemos sua mensagem e entraremos em contato em breve. — LMED Soluções Digitais" />
+
+      
+      <button className="btn btn-solid" type="submit">Enviar mensagem</button>
+    </form>
+  </div>
+</section>
+
 
       {/* RODAPÉ */}
       <footer style={{ borderTop: "1px solid rgba(148,163,184,.2)" }}>

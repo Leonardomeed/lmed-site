@@ -1,5 +1,6 @@
 {
-  "name": "sites",
+  "name": "lmed-solucoes-digitais",
+  "description": "Criação de sites, automação WhatsApp e identidade visual — LMED Soluções Digitais.",
   "private": true,
   "version": "0.0.0",
   "type": "module",
