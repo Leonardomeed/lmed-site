@@ -16,6 +16,7 @@ const WHATSAPP_LINK =
   "https://wa.me/5551985214736?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20LMED%20e%20quero%20um%20or%C3%A7amento.";
 const EMAIL_LINK =
   "mailto:lmsantosqi@gmail.com?subject=Or%C3%A7amento%20-%20LMED%20Solu%C3%A7%C3%B5es%20Digitais";
+const PROPOSTA_URL = "/Proposta_LMED_dark.pdf";
 
 export default function App() {
   const [open, setOpen] = useState(false);
@@ -60,6 +61,27 @@ export default function App() {
   return (
     <div style={{ ...themeVars, background: "var(--bg)", color: "var(--text)" }}>
       <style>{`
+        /* ===== Reset e largura segura ===== */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;    /* corta qualquer transbordo lateral */
+}
+
+* { box-sizing: border-box; }
+
+/* Garante container fluido sem estourar a largura */
+.container {
+  width: min(1152px, 100%);
+  margin: 0 auto;
+  padding-inline: 16px;
+}
+
+/* Evita que sombras ou grids “vazem” lateralmente */
+header, section, footer {
+  overflow-x: clip;      /* ou hidden, se preferir */
+}
         .card{background:var(--card);border:1px solid rgba(148,163,184,.15);border-radius:18px}
         .muted{background:var(--muted)}
         .muted-text{color:var(--text-muted)}
@@ -71,6 +93,20 @@ export default function App() {
         .container{max-width:1152px;margin:0 auto;padding:0 1rem}
         .section{padding:4rem 0}
         @media (min-width:768px){.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}}
+        /* === Correção final de overflow lateral === */
+body {
+  overflow-x: hidden !important;
+}
+
+#root {
+  width: 100% !important;
+}
+
+main, header, footer, section, div {
+  max-width: 100vw;
+  overflow-x: clip;
+}
+
       `}</style>
 
       {/* NAVBAR */}
@@ -137,6 +173,40 @@ export default function App() {
           </div>
         )}
       </header>
+     {/* === CTA WhatsApp + Proposta === */}
+<section className="section" id="cta">
+  <div
+    className="container"
+    style={{
+      display: "flex",
+      gap: "14px",
+      flexWrap: "wrap",
+      justifyContent: "center",
+      alignItems: "center",
+      marginTop: "1rem",
+      marginBottom: "-1rem",
+    }}
+  >
+    <a
+      href={WHATSAPP_LINK}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="btn btn-solid"
+    >
+      💬 Falar no WhatsApp
+    </a>
+
+    <a
+      href={PROPOSTA_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="btn btn-outline"
+    >
+      📄 Ver Proposta Comercial
+    </a>
+  </div>
+</section>
+
 
       {/* HERO */}
       <section id="hero" className="section" style={{ position: "relative", overflow: "hidden" }}>
