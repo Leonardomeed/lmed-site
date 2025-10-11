@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   ArrowRight, Check, Moon, Sun, Menu, X, Mail, Phone,
   Sparkles, Star, ChevronRight, BadgeCheck
@@ -35,7 +35,12 @@ const handleFormSubmit = (e) => {
 
 export default function App() {
   const [open, setOpen] = useState(false);
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(() => {
+  const saved = localStorage.getItem('lmed:dark');
+  return saved !== null ? JSON.parse(saved) : true; // padrão escuro
+});
+
+
 
   const themeVars = dark
     ? {
@@ -56,6 +61,11 @@ export default function App() {
         "--primary": "#0ea5e9",
         "--ring": "rgba(14,165,233,0.35)",
       };
+      useEffect(() => {
+  document.documentElement.classList.toggle('dark', dark);
+  localStorage.setItem('lmed:dark', JSON.stringify(dark));
+}, [dark]);
+
 
   const Anchor = ({ to, label }) => (
     <button

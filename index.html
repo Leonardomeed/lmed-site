@@ -16,6 +16,18 @@
   <meta property="og:type" content="website">
 
   <link rel="icon" href="/LOGO 2.png" type="image/png">
+ <script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('lmed:dark');
+      var isDark = saved !== null ? JSON.parse(saved) : true; // padrão: escuro
+      if (isDark) document.documentElement.classList.add('dark');
+      else document.documentElement.classList.remove('dark');
+    } catch (e) {
+      document.documentElement.classList.add('dark');
+    }
+  })();
+</script>
 </head>
 
   <body>
