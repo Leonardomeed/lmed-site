@@ -16,7 +16,7 @@ const WHATSAPP_LINK =
   "https://wa.me/5551985214736?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20LMED%20e%20quero%20um%20or%C3%A7amento.";
 const EMAIL_LINK =
   "mailto:lmsantosqi@gmail.com?subject=Or%C3%A7amento%20-%20LMED%20Solu%C3%A7%C3%B5es%20Digitais";
-const PROPOSTA_URL = "/Proposta_LMED_dark.pdf";
+const PROPOSTA_URL = "/Proposta_LMED.pdf";
 // coloque isso no topo do arquivo App.jsx (fora do return)
 const WA_NUMBER = "5551999999999"; // troque para o seu número com DDI e DDD
 
@@ -265,9 +265,9 @@ main, header, footer, section, div {
             <div className="card" style={{ position: "relative", padding: 16, boxShadow: "0 20px 60px rgba(2,6,23,.3)" }}>
               <h3 style={{ fontWeight: 700, marginBottom: 12 }}>Pacotes rápidos e transparentes</h3>
               <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 12 }}>
-                <PriceCard title="Site Profissional" price="R$ 500–1.000" points={["Até 5 páginas", "Rápido e responsivo", "Claro/Escuro", "SEO básico"]} />
-                <PriceCard title="Automação WhatsApp" price="R$ 300–700" points={["Fluxos prontos", "Leads em planilha", "Catálogo e orçamento", "Vídeo guia"]} />
-                <PriceCard title="Logo & Identidade" price="R$ 150–300" points={["Logo em alta", "Kit social", "Paleta e tipografia", "SVG/PNG"]} />
+                <PriceCard title="Site Profissional" price="R$ 700" points={["Até 5 páginas", "Rápido e responsivo", "Claro/Escuro", "SEO básico"]} />
+                <PriceCard title="Automação WhatsApp" price="R$ 500" points={["Fluxos prontos", "Leads em planilha", "Catálogo e orçamento", "Vídeo guia"]} />
+                <PriceCard title="Logo & Identidade" price="R$ 350" points={["Logo em alta", "Kit social", "Paleta e tipografia", "SVG/PNG"]} />
               </div>
               <button
                 className="btn btn-outline"
